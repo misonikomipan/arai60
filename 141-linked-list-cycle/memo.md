@@ -72,3 +72,6 @@ https://github.com/kakeru125/arai60/pull/5/changes
 - fast and slow pointers も実装してみる
 
 
+## step3
+反復練習
+1分くらいで書ける
