@@ -30,3 +30,45 @@ https://github.com/Yuto729/leetcode/pull/16#discussion_r2602118324
 - mapにはポインタで格納するので、ざっくり 8bytes * 10^4 = 80KB程度必要
 
 
+## step2
+他者のコードを読み、思ったことを書きます。
+
+### goのコードを読む
+#### minsrd-san
+https://github.com/minsrd/arai60/pull/2
+- 集合を `map[T]struct{}` で表現している
+  - valueが空なのでこっちの方が集合を忠実に再現できてそう
+    - 自分のコードにも反映する
+  - あと、boolだと1byte分余計にメモリを必要としちゃうしね
+    - ↑ 1.24以降ではメモリ節約にならないらしい
+      - 1.24でmapの内部実装が変わって、`map[T]struct{}`も`map[T]bool`もメモリ効率が悪化したらしい
+        - 両者とも必要メモリが同じになった
+        - https://zenn.dev/naoki_kuroda/articles/c225d315a3a5ae
+          - 動向を追ってみると、上記記事の「3. レイアウトの完全な再設計（KKKKVVVV）」の手法が採用されていた
+            - https://go-review.googlesource.com/c/go/+/711560
+            - https://go-review.googlesource.com/c/go/+/820500
+          - 1.27時点で`GOEXPERIMENT=mapsplitgroup` に対応していたが、まだデフォルトにはなってなかった。
+
+#### Udomomo-san
+https://github.com/Udomomo/arai60/pull/1
+- fast and slow pointersと呼ばれるアルゴリズムを使って解いている
+  - 1ターンに1ノードずつ進むslowポインタと2ノードずつ進むfastポインタが登場
+  - fastとslowの両者がループ内に存在するノードを指しているとき、1ターンにfastとslowの距離が1ノードずつ小さくなっていく
+  - この実装だと、探索済みノードの集合を保持しなくていいので省メモリ
+  - 自分でも書いてみる
+
+### go以外のコードも読む
+#### kakeru125-san
+https://github.com/kakeru125/arai60/pull/5/changes
+- C++だと `std::unordered_set` を使うのね
+  - sortedじゃなくてorderedなのか
+    - sortedな方はシンプルに `std::set` だった 
+      - https://cpprefjp.github.io/reference/set/set.html
+    - なんでこんな命名なんだろう
+
+### 修正
+- isSeen -> seen
+- seen を map[*ListNode]bool -> map[*ListNode]struct{}
+- fast and slow pointers も実装してみる
+
+
