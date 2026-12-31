@@ -55,3 +55,6 @@ https://github.com/kakeru125/arai60/pull/7
   - 解放してよいかは、ListNodeの所有権の約束次第
     - 業務でrustを書くので、ここは自分も意識すべき
  
+
+## step3 
+3回書く。1分程度でかける。
