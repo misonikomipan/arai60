@@ -19,4 +19,39 @@ https://github.com/Yuto729/leetcode/pull/16#discussion_r2602118324
 - 現在のnodeのポインタだけ持っていればよいのでO(1)
 
 
+## step2
+### 自分でリファクタ
+「i番目のnodeと同じValのnodeは、i+1番目から連続してしか存在しない」という条件があるので、以下のif文はfor文で書き直せる。こうすることでelseでやっていたnodeを次に進める作業を外側のfor文に含めることができて、シンプルになる。
+```go
+if node.Next != nil && node.Val == node.Next.Val {
+  node.Next = node.Next.Next
+}
+```
+↓
+```go
+for node.Next != nil && node.Val == node.Next.Val {
+  node.Next = node.Next.Next
+}
+```
 
+### 他の人のコードを読む
+#### rimokem-san
+https://github.com/rimokem/arai60/pull/3
+- 自分とは逆に、二重ループから一重ループに書き直していた
+  - 多重ループになっていない方が読みやすいとのこと
+- 自分は二重ループの方が好み
+  - 同じ値のnodeは連続しているという考え方がそのまま表現できているので
+
+#### minsrd-san
+https://github.com/minsrd/arai60/pull/4
+- `head == nil` を先に早期リターンすれば、ループの条件が分かりやすくなるという話があった
+- 再帰でも解けることを確認していた
+  - stackを使うので空間計算量はO(n)
+
+#### kakeru125-san
+https://github.com/kakeru125/arai60/pull/7
+- 外したnodeを `delete` している
+  - GoだとGCが解放してくれる
+  - 解放してよいかは、ListNodeの所有権の約束次第
+    - 業務でrustを書くので、ここは自分も意識すべき
+ 
