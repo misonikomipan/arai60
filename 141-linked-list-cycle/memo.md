@@ -75,3 +75,11 @@ https://github.com/kakeru125/arai60/pull/5/changes
 ## step3
 反復練習
 1分くらいで書ける
+
+## step4
+レビューの修正
+https://github.com/misonikomipan/arai60/pull/1#discussion_r5045267939
+- `for node := head; node != nil; node = node.Next` の形に変更
+  - nodeのスコープがforの中に収まる
+  - 初期化・終了条件・更新が1行にまとまってすっきり
+
